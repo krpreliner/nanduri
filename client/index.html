@@ -53,8 +53,29 @@
           <a href="#properties">Properties</a>
           <a href="#contact" class="btn btn-primary">Schedule Visit</a>
         </div>
+        
+        <!-- Mobile Nav Controls -->
+        <div class="mobile-nav-controls">
+          <a href="tel:+919090919126" class="mobile-call-btn ripple"><i data-lucide="phone"></i></a>
+          <button class="hamburger" id="hamburger-menu" aria-label="Toggle Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
       </div>
     </nav>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+      <div class="drawer-content">
+        <a href="#home" class="drawer-link drawer-close"><i data-lucide="home"></i> Home</a>
+        <a href="#about" class="drawer-link drawer-close"><i data-lucide="info"></i> About Us</a>
+        <a href="#services" class="drawer-link drawer-close"><i data-lucide="grid"></i> Expertise</a>
+        <a href="#properties" class="drawer-link drawer-close"><i data-lucide="building-2"></i> Projects</a>
+        <a href="#contact" class="drawer-link drawer-close"><i data-lucide="mail"></i> Contact</a>
+      </div>
+    </div>
 
     <!-- Hero Section -->
     <section class="hero" id="home">
@@ -65,7 +86,8 @@
         <span class="hero-tag fade-up delay-1">Trusted Real Estate Partner in Guntur</span>
         <h1 class="hero-headline fade-up delay-2">Luxury Living.<br><span class="gold-text">Smart Investments.</span><br>Timeless Value.</h1>
         <div class="hero-buttons fade-up delay-3">
-          <a href="#properties" class="btn btn-primary ripple">Explore Projects</a>
+          <a href="#properties" class="btn btn-primary ripple desktop-only">Explore Projects</a>
+          <a href="tel:+919090919126" class="btn btn-primary ripple mobile-only"><i data-lucide="phone"></i> Call Now</a>
           <a href="https://wa.me/919090919126" target="_blank" class="btn btn-whatsapp ripple"><i data-lucide="message-circle"></i> WhatsApp</a>
           <a href="https://www.instagram.com/nanduri_infra/" target="_blank" class="btn btn-instagram ripple"><i data-lucide="instagram"></i> Instagram</a>
         </div>
@@ -106,7 +128,23 @@
         </div>
         <div class="about-text scroll-fade delay-1">
           <h2 class="section-title">Building Trust. <br><span class="gold-text">Creating Landmarks.</span></h2>
-          <p class="body-text">We craft premium residential and commercial spaces that blend modern aesthetics with timeless value. Nanduri Infrra stands for transparency, legal assurance, and a seamless customer experience.</p>
+          
+          <div class="about-cards-mobile">
+            <div class="about-card glass-card">
+              <h4><i data-lucide="book-open"></i> Our Story</h4>
+              <p class="body-text">We craft premium residential and commercial spaces that blend modern aesthetics with timeless value.</p>
+            </div>
+            
+            <div class="about-card glass-card">
+              <h4><i data-lucide="eye"></i> Vision</h4>
+              <p class="body-text">To redefine the real estate landscape in Guntur through architectural brilliance and unwavering trust.</p>
+            </div>
+            
+            <div class="about-card glass-card">
+              <h4><i data-lucide="target"></i> Mission</h4>
+              <p class="body-text">Nanduri Infrra stands for transparency, legal assurance, and a seamless customer experience.</p>
+            </div>
+          </div>
           
           <div class="feature-checks">
             <div class="check-item"><i data-lucide="check" class="gold-text"></i> Trusted Builder</div>
@@ -350,17 +388,21 @@
         <div class="contact-form-wrapper glass-card scroll-fade delay-1">
           <h3>Send an Enquiry</h3>
           <form id="enquiry-form">
-            <div class="input-group">
-              <input type="text" id="name" placeholder="Full Name" required>
+            <div class="input-group floating">
+              <input type="text" id="name" placeholder=" " required>
+              <label for="name">Full Name</label>
             </div>
-            <div class="input-group">
-              <input type="tel" id="phone" placeholder="Phone Number" required>
+            <div class="input-group floating">
+              <input type="tel" id="phone" placeholder=" " required>
+              <label for="phone">Phone Number</label>
             </div>
-            <div class="input-group">
-              <input type="email" id="email" placeholder="Email Address">
+            <div class="input-group floating">
+              <input type="email" id="email" placeholder=" ">
+              <label for="email">Email Address</label>
             </div>
-            <div class="input-group">
-              <textarea id="message" placeholder="I'm interested in..." rows="4"></textarea>
+            <div class="input-group floating">
+              <textarea id="message" placeholder=" " rows="4"></textarea>
+              <label for="message">I'm interested in...</label>
             </div>
             <button type="submit" class="btn btn-primary btn-full ripple" id="submit-btn">Send Message</button>
             <p id="form-status" class="status-msg"></p>
@@ -441,6 +483,9 @@
 
     <!-- Floating Contact Buttons -->
     <div class="floating-buttons">
+      <a href="tel:+919090919126" class="phone-float ripple mobile-only" target="_blank" rel="noopener noreferrer" aria-label="Call Now" title="Call Now">
+        <i data-lucide="phone" class="wa-icon"></i>
+      </a>
       <a href="https://www.instagram.com/nanduri_infra/" class="instagram-float ripple" target="_blank" rel="noopener noreferrer" aria-label="Message on Instagram" title="Chat with us on Instagram">
         <i data-lucide="instagram" class="wa-icon"></i>
       </a>

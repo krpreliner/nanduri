@@ -53,6 +53,27 @@ document.addEventListener('mousemove', (e) => {
 });
 
 document.addEventListener("DOMContentLoaded", () => {
+  // Mobile Drawer Logic
+  const hamburger = document.getElementById('hamburger-menu');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+  const drawerLinks = document.querySelectorAll('.drawer-close');
+
+  if (hamburger && mobileDrawer) {
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileDrawer.classList.toggle('active');
+      document.body.style.overflow = mobileDrawer.classList.contains('active') ? 'hidden' : '';
+    });
+
+    drawerLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        mobileDrawer.classList.remove('active');
+        document.body.style.overflow = '';
+      });
+    });
+  }
+
   // Hero initial animations
   gsap.to(".fade-up", {
     y: 0,
