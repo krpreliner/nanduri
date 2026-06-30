@@ -13,7 +13,7 @@ gsap.registerPlugin(ScrollTrigger);
 // Initialize Lenis for smooth scrolling
 const lenis = new Lenis({
   duration: 1.2,
-  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // https://www.desmos.com/calculator/brs54l4xou
+  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), 
   direction: 'vertical',
   gestureDirection: 'vertical',
   smooth: true,
@@ -29,13 +29,11 @@ function raf(time) {
 }
 requestAnimationFrame(raf);
 
-// Integrate Lenis with GSAP ScrollTrigger
 lenis.on('scroll', ScrollTrigger.update);
 
 gsap.ticker.add((time) => {
   lenis.raf(time * 1000);
 });
-
 gsap.ticker.lagSmoothing(0, 0);
 
 // Custom Cursor Logic
@@ -47,16 +45,15 @@ document.addEventListener('mousemove', (e) => {
   }
 });
 
-// Animations
 document.addEventListener("DOMContentLoaded", () => {
   // Hero initial animations
   gsap.to(".fade-up", {
     y: 0,
     opacity: 1,
     duration: 1,
-    stagger: 0.2,
+    stagger: 0.15,
     ease: "power3.out",
-    delay: 0.2
+    delay: 0.1
   });
 
   // Scroll animations for sections
@@ -67,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
       {
         y: 0, 
         opacity: 1,
-        duration: 1,
+        duration: 0.8,
         ease: "power2.out",
         scrollTrigger: {
           trigger: el,
@@ -77,6 +74,56 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     );
   });
+
+  // Number Counters Animation
+  const counters = document.querySelectorAll('.counter');
+  counters.forEach(counter => {
+    gsap.to(counter, {
+      innerHTML: counter.getAttribute('data-target'),
+      duration: 2,
+      snap: { innerHTML: 1 },
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: counter,
+        start: "top 90%",
+      }
+    });
+  });
+
+  // Testimonial Slider Logic
+  const slider = document.getElementById('testimonial-slider');
+  const slides = document.querySelectorAll('.testimonial-slide');
+  const dotsContainer = document.getElementById('slider-dots');
+  
+  if (slider && slides.length > 0) {
+    let currentIndex = 0;
+    
+    // Create dots
+    slides.forEach((_, idx) => {
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+      if(idx === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => goToSlide(idx));
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll('.dot');
+
+    function goToSlide(index) {
+      currentIndex = index;
+      slider.style.transform = `translateX(-${index * 100}%)`;
+      dots.forEach(d => d.classList.remove('active'));
+      dots[index].classList.add('active');
+    }
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % slides.length;
+      goToSlide(currentIndex);
+    }
+
+    // Auto slide every 5 seconds
+    setInterval(nextSlide, 5000);
+  }
 });
 
 // Form Submission Logic
@@ -87,56 +134,49 @@ const submitBtn = document.getElementById('submit-btn');
 if (form) {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    
-    // Disable button to prevent double submission
     submitBtn.disabled = true;
     submitBtn.innerText = 'Sending...';
     statusMsg.innerText = '';
-    statusMsg.className = 'status-msg';
-
+    
     const name = document.getElementById('name').value;
     const phone = document.getElementById('phone').value;
     const email = document.getElementById('email').value;
     const message = document.getElementById('message').value;
 
     try {
-      // Assuming server runs on localhost:5000 during dev
-      // In production, this would be a relative URL or environment variable
-      const response = await fetch('http://localhost:5000/api/enquiry', {
+      // Typically /api/enquiry for production if mapped, else localhost for dev
+      const apiUrl = window.location.hostname === 'localhost' ? 'http://localhost:5000/api/enquiry' : '/api/enquiry';
+      const response = await fetch(apiUrl, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, phone, email, message })
       });
 
-      const result = await response.json();
-
       if (response.ok) {
         statusMsg.innerText = 'Thank you! Your enquiry has been received.';
-        statusMsg.classList.add('success');
+        statusMsg.style.color = '#C9A227';
         form.reset();
       } else {
-        throw new Error(result.message || 'Something went wrong');
+        throw new Error('Something went wrong');
       }
     } catch (error) {
       statusMsg.innerText = 'Failed to send enquiry. Please try WhatsApp directly.';
-      statusMsg.classList.add('error');
+      statusMsg.style.color = '#ff4d4d';
     } finally {
       submitBtn.disabled = false;
-      submitBtn.innerText = 'Send Enquiry';
+      submitBtn.innerText = 'Send Message';
     }
   });
 }
 
-// Add a solid background to navbar on scroll
+// Solid background to navbar on scroll
 window.addEventListener('scroll', () => {
   const nav = document.querySelector('.navbar');
   if (window.scrollY > 50) {
-    nav.style.padding = '1rem 0';
-    nav.style.background = 'rgba(8, 17, 31, 0.95)';
+    nav.style.padding = '0.8rem 0';
+    nav.style.background = 'rgba(17, 17, 17, 0.95)';
   } else {
-    nav.style.padding = '1.5rem 0';
-    nav.style.background = 'rgba(8, 17, 31, 0.7)';
+    nav.style.padding = '1.2rem 0';
+    nav.style.background = 'rgba(17, 17, 17, 0.8)';
   }
 });

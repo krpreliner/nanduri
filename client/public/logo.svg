@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  <defs>
+    <style>
+      .gold { fill: none; stroke: #C9A227; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+      .gold-fill { fill: #C9A227; }
+    </style>
+  </defs>
+  
+  <!-- Outer Luxury Frame -->
+  <rect x="10" y="10" width="180" height="180" rx="40" class="gold" stroke-opacity="0.3"/>
+  
+  <!-- Left Skyscraper (Leg of N) -->
+  <rect x="50" y="70" width="20" height="80" class="gold-fill"/>
+  
+  <!-- Right Skyscraper (Leg of N) -->
+  <rect x="130" y="50" width="20" height="100" class="gold-fill"/>
+  
+  <!-- Diagonal arrow of N -->
+  <polygon points="50,70 70,70 150,150 130,150" class="gold-fill" />
+  
+  <!-- Arrow Head pointing up on right leg -->
+  <polygon points="120,50 140,30 160,50" class="gold-fill" />
+  
+  <!-- Subtle Villa Roofline overlapping left leg -->
+  <polyline points="30,80 60,60 90,80" class="gold" stroke-width="6"/>
+</svg>
