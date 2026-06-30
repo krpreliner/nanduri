@@ -287,11 +287,13 @@ input:focus, textarea:focus { outline: none; border-color: var(--luxury-gold); b
 }
 
 @media (max-width: 768px) {
-  .hero { padding-top: 140px; }
+  .hero { padding-top: 110px; }
   .hero-headline { font-size: 2.5rem; }
-  .nav-container { flex-direction: column; gap: 0.8rem; }
-  .nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
-  .nav-links a:not(.btn) { font-size: 0.85rem; }
+  .nav-container { flex-direction: column; gap: 0.5rem; }
+  .nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; }
+  .nav-links a:not(.btn) { font-size: 0.95rem; }
+  .nav-links .btn { display: none; }
+  .hero-content { margin-bottom: 2rem; }
   .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; width: 100%; padding: 0 1rem; margin-bottom: 2rem; }
   .hero-stats .stat-card { padding: 1rem 0.5rem; }
   .hero-stats h3 { font-size: 1.8rem; }
