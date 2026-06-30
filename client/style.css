@@ -115,7 +115,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); font-weight: 500; lin
 .ripple:active::after { transform: scale(4); opacity: 1; transition: 0s; }
 
 /* Navigation */
-.navbar { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 1.2rem 0; transition: padding 0.3s ease; }
+.navbar { position: fixed; top: 0; width: 100%; z-index: 2000; padding: 1.2rem 0; transition: padding 0.3s ease; }
 .glass-nav { background: rgba(17, 17, 17, 0.8); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
 .nav-container { display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; padding: 0 5%; }
 .logo { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; }
@@ -320,7 +320,9 @@ input:focus, textarea:focus { outline: none; border-color: var(--luxury-gold); b
 }
 
 @media (max-width: 768px) {
-  .hero { padding-top: 85px; min-height: 85vh; justify-content: center; }
+  .desktop-only { display: none !important; }
+  .mobile-only { display: flex !important; }
+  .hero { padding-top: 100px; min-height: 100vh; justify-content: flex-start; }
   .hero-headline { font-size: 2.2rem; margin-bottom: 1.5rem; }
   .nav-container { flex-direction: row; justify-content: space-between; padding: 0.5rem 1rem; }
   .nav-links { display: none; }
