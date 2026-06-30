@@ -122,18 +122,18 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); font-weight: 500; lin
 .nav-links a:not(.btn):hover { color: var(--luxury-gold); }
 
 /* Hero Section */
-.hero { position: relative; height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; padding-top: 100px; }
 .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('/images/hero_villa.png') center/cover; transform: scale(1.1); animation: heroZoom 25s infinite alternate linear; }
 .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, rgba(17, 17, 17, 0.3) 0%, rgba(17, 17, 17, 0.8) 100%); }
 
 @keyframes heroZoom { 0% { transform: scale(1.05); } 100% { transform: scale(1.15); } }
 
-.hero-content { position: relative; z-index: 2; text-align: center; max-width: 900px; padding: 0 2rem; margin-top: -5vh; }
+.hero-content { position: relative; z-index: 2; text-align: center; max-width: 900px; padding: 0 2rem; margin-top: auto; margin-bottom: auto; }
 .hero-tag { display: inline-block; font-family: var(--font-body); text-transform: uppercase; letter-spacing: 3px; font-size: 0.85rem; color: var(--pure-white); border: 1px solid var(--glass-border); padding: 0.5rem 1.5rem; border-radius: 20px; margin-bottom: 2rem; background: rgba(0,0,0,0.3); backdrop-filter: blur(4px); }
 .hero-headline { font-size: 4.5rem; margin-bottom: 2.5rem; text-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-.hero-buttons { display: flex; gap: 1.5rem; justify-content: center; }
+.hero-buttons { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
 
-.hero-stats { position: absolute; bottom: 3rem; left: 0; width: 100%; display: flex; justify-content: center; gap: 1.5rem; padding: 0 2rem; flex-wrap: wrap; z-index: 2; }
+.hero-stats { position: relative; width: 100%; display: flex; justify-content: center; gap: 1.5rem; padding: 0 2rem; flex-wrap: wrap; z-index: 2; margin-bottom: 3rem; }
 .hero-stats .stat-card { padding: 1.2rem 2.5rem; text-align: center; background: rgba(17, 17, 17, 0.6); }
 .hero-stats h3 { font-size: 2.5rem; color: var(--pure-white); display: inline-block; }
 .hero-stats p { font-size: 0.85rem; font-family: var(--font-body); text-transform: uppercase; letter-spacing: 1px; color: var(--soft-silver); margin-top: 0.2rem; }
