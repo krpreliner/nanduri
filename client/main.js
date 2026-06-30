@@ -153,8 +153,8 @@ if (form) {
       });
 
       if (response.ok) {
-        statusMsg.innerText = 'Thank you! Your enquiry has been received.';
-        statusMsg.style.color = '#C9A227';
+        // Show success modal
+        document.getElementById('success-modal').classList.add('active');
         form.reset();
       } else {
         throw new Error('Something went wrong');
@@ -180,3 +180,17 @@ window.addEventListener('scroll', () => {
     nav.style.background = 'rgba(17, 17, 17, 0.8)';
   }
 });
+
+// Modal Close Logic
+const modal = document.getElementById('success-modal');
+const closeModal = document.getElementById('close-modal');
+if(modal && closeModal) {
+  closeModal.addEventListener('click', () => {
+    modal.classList.remove('active');
+  });
+  modal.addEventListener('click', (e) => {
+    if(e.target === modal) {
+      modal.classList.remove('active');
+    }
+  });
+}

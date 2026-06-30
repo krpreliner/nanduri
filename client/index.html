@@ -66,7 +66,8 @@
         <h1 class="hero-headline fade-up delay-2">Luxury Living.<br><span class="gold-text">Smart Investments.</span><br>Timeless Value.</h1>
         <div class="hero-buttons fade-up delay-3">
           <a href="#properties" class="btn btn-primary ripple">Explore Projects</a>
-          <a href="#contact" class="btn btn-outline ripple">Schedule Site Visit</a>
+          <a href="https://wa.me/919090919126" target="_blank" class="btn btn-whatsapp ripple"><i data-lucide="message-circle"></i> WhatsApp</a>
+          <a href="https://www.instagram.com/nanduri_infra/" target="_blank" class="btn btn-instagram ripple"><i data-lucide="instagram"></i> Instagram</a>
         </div>
       </div>
       
@@ -334,6 +335,14 @@
                 <span>Mon-Sat | 9 AM – 7 PM</span>
               </div>
             </div>
+            
+            <div class="contact-item">
+              <i data-lucide="instagram" class="gold-text"></i>
+              <div>
+                <h4>Instagram</h4>
+                <a href="https://www.instagram.com/nanduri_infra/" target="_blank" class="instagram-link">@nanduri_infra</a>
+              </div>
+            </div>
           </div>
         </div>
         
@@ -400,10 +409,10 @@
             </a>
             <p class="mt-sm">Building Trust. Creating Landmarks. Your premium real estate partner in Guntur.</p>
             <div class="social-icons">
+              <a href="https://www.instagram.com/nanduri_infra/" target="_blank"><i data-lucide="instagram"></i></a>
+              <a href="https://wa.me/919090919126" target="_blank"><i data-lucide="message-circle"></i></a>
               <a href="#"><i data-lucide="facebook"></i></a>
-              <a href="#"><i data-lucide="instagram"></i></a>
               <a href="#"><i data-lucide="twitter"></i></a>
-              <a href="#"><i data-lucide="linkedin"></i></a>
             </div>
           </div>
           
@@ -430,10 +439,29 @@
       </div>
     </footer>
 
-    <!-- Floating WhatsApp -->
-    <a href="https://wa.me/919090919126" class="whatsapp-float ripple" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-      <i data-lucide="message-circle" class="wa-icon"></i>
-    </a>
+    <!-- Floating Contact Buttons -->
+    <div class="floating-buttons">
+      <a href="https://www.instagram.com/nanduri_infra/" class="instagram-float ripple" target="_blank" rel="noopener noreferrer" aria-label="Message on Instagram" title="Chat with us on Instagram">
+        <i data-lucide="instagram" class="wa-icon"></i>
+      </a>
+      <a href="https://wa.me/919090919126" class="whatsapp-float ripple" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat with us on WhatsApp">
+        <i data-lucide="message-circle" class="wa-icon"></i>
+      </a>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="success-modal">
+      <div class="modal-content glass-card">
+        <div class="modal-icon"><i data-lucide="check-circle"></i></div>
+        <h3>Thank You!</h3>
+        <p>We've received your request. You can continue the conversation instantly through WhatsApp or Instagram, whichever is more convenient.</p>
+        <div class="modal-buttons">
+          <a href="https://wa.me/919090919126" target="_blank" class="btn btn-whatsapp ripple"><i data-lucide="message-circle"></i> WhatsApp</a>
+          <a href="https://www.instagram.com/nanduri_infra/" target="_blank" class="btn btn-instagram ripple"><i data-lucide="instagram"></i> Instagram</a>
+        </div>
+        <button class="modal-close" id="close-modal"><i data-lucide="x"></i></button>
+      </div>
+    </div>
 
     <script type="module" src="/main.js"></script>
   </body>

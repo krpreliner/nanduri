@@ -91,6 +91,16 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); font-weight: 500; lin
 .btn-outline:hover { background-color: var(--luxury-gold); color: var(--charcoal); }
 .btn-full { width: 100%; margin-top: 1rem; }
 
+/* Instagram & WhatsApp Buttons */
+.btn-whatsapp { background-color: #25D366; color: white; border: none; }
+.btn-whatsapp:hover { background-color: #128C7E; color: white; }
+.btn-instagram { 
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); 
+  color: white; border: none; 
+}
+.btn-instagram:hover { filter: brightness(1.1); box-shadow: 0 10px 20px rgba(220, 39, 67, 0.4); color: white; }
+.btn i { margin-right: 0.5rem; width: 18px; height: 18px; }
+
 /* Ripple Effect */
 .ripple::after {
   content: ""; position: absolute; width: 100px; height: 100px;
@@ -230,10 +240,39 @@ input:focus, textarea:focus { outline: none; border-color: var(--luxury-gold); b
 
 .footer-bottom { text-align: center; color: var(--soft-silver); font-size: 0.9rem; }
 
-/* WhatsApp Float */
-.whatsapp-float { position: fixed; bottom: 2rem; right: 2rem; background-color: #25D366; color: white; width: 65px; height: 65px; border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4); z-index: 1000; transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-.whatsapp-float:hover { transform: scale(1.1) rotate(-5deg); }
+/* Floating Contact Buttons */
+.floating-buttons { position: fixed; bottom: 2rem; right: 2rem; display: flex; flex-direction: column; gap: 1rem; z-index: 1000; }
+.whatsapp-float, .instagram-float { width: 65px; height: 65px; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.whatsapp-float { background-color: #25D366; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4); }
+.instagram-float { 
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); 
+  box-shadow: 0 10px 25px rgba(220, 39, 67, 0.4);
+  animation: pulse-insta 3s infinite;
+}
+.whatsapp-float:hover, .instagram-float:hover { transform: scale(1.1) rotate(-5deg); }
 .wa-icon { width: 32px; height: 32px; }
+
+@keyframes pulse-insta {
+  0% { box-shadow: 0 0 0 0 rgba(220, 39, 67, 0.4); }
+  70% { box-shadow: 0 0 0 15px rgba(220, 39, 67, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(220, 39, 67, 0); }
+}
+
+/* Modal */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(17, 17, 17, 0.9); display: flex; justify-content: center; align-items: center; z-index: 2000; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; backdrop-filter: blur(10px); }
+.modal-overlay.active { opacity: 1; pointer-events: all; }
+.modal-content { max-width: 500px; width: 90%; padding: 3rem 2rem; text-align: center; position: relative; transform: scale(0.9); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.modal-overlay.active .modal-content { transform: scale(1); }
+.modal-icon { width: 80px; height: 80px; border-radius: 50%; background: rgba(201, 162, 39, 0.1); color: var(--luxury-gold); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; border: 1px solid var(--luxury-gold); }
+.modal-icon i { width: 40px; height: 40px; }
+.modal-content h3 { font-size: 2.2rem; margin-bottom: 1rem; color: var(--pure-white); }
+.modal-content p { color: var(--soft-silver); margin-bottom: 2rem; line-height: 1.7; }
+.modal-buttons { display: flex; gap: 1rem; justify-content: center; }
+.modal-close { position: absolute; top: 1.5rem; right: 1.5rem; background: transparent; border: none; color: var(--soft-silver); cursor: pointer; transition: color 0.3s; }
+.modal-close:hover { color: var(--luxury-gold); }
+.modal-close i { width: 24px; height: 24px; }
+.instagram-link { color: var(--pure-white); text-decoration: none; font-weight: 500; font-size: 1.1rem; transition: color 0.3s; }
+.instagram-link:hover { color: var(--luxury-gold); }
 
 /* Animations */
 .fade-up { opacity: 0; transform: translateY(40px); }
